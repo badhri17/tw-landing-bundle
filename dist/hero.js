@@ -1,16 +1,16 @@
-import { LitElement as K, css as W, nothing as h, html as o } from "lit";
-import { property as X, state as x } from "lit/decorators.js";
-import { ifDefined as q } from "lit/directives/if-defined.js";
-function J(l, e) {
-  if (typeof l == "string") return l;
-  if (!l || typeof l != "object") return "";
-  const t = l[e] || l.ar || l.en || "";
+import { LitElement as X, css as J, nothing as h, html as s } from "lit";
+import { property as Q, state as x } from "lit/decorators.js";
+import { ifDefined as F } from "lit/directives/if-defined.js";
+function Z(o, e) {
+  if (typeof o == "string") return o;
+  if (!o || typeof o != "object") return "";
+  const t = o[e] || o.ar || o.en || "";
   return typeof t == "string" ? t.trim() : "";
 }
-function D(l) {
-  return l.replace(/[٠-٩]/g, (e) => String(e.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (e) => String(e.charCodeAt(0) - 1776));
+function R(o) {
+  return o.replace(/[٠-٩]/g, (e) => String(e.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (e) => String(e.charCodeAt(0) - 1776));
 }
-class Q extends K {
+class ee extends X {
   constructor() {
     super(...arguments), this._anchorBase = "", this._anchorDeepLinked = !1;
   }
@@ -21,19 +21,19 @@ class Q extends K {
    * component file executes.
    */
   static registerSallaComponent(e) {
-    const t = String(e || "").trim(), n = t.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), a = n.includes("-") ? n : `salla-${n || "component"}`, i = () => `${a}-${Math.random().toString(36).substring(2, 8)}`, r = () => {
-      var m;
-      const s = (m = window.Salla) == null ? void 0 : m.bundles;
-      return s && typeof s.registerComponent == "function" ? (s.registerComponent(t, {
+    const t = String(e || "").trim(), n = t.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), i = n.includes("-") ? n : `salla-${n || "component"}`, a = () => `${i}-${Math.random().toString(36).substring(2, 8)}`, r = () => {
+      var p;
+      const c = (p = window.Salla) == null ? void 0 : p.bundles;
+      return c && typeof c.registerComponent == "function" ? (c.registerComponent(t, {
         component: this,
-        dynamicTagName: i()
+        dynamicTagName: a()
       }), !0) : !1;
     };
     if (r()) return;
-    const c = window.setInterval(() => {
-      r() && window.clearInterval(c);
+    const d = window.setInterval(() => {
+      r() && window.clearInterval(d);
     }, 100);
-    window.setTimeout(() => window.clearInterval(c), 5e3);
+    window.setTimeout(() => window.clearInterval(d), 5e3);
   }
   /** Resolved document language. */
   _lang() {
@@ -41,7 +41,7 @@ class Q extends K {
   }
   /** Pull the store-language string out of a Salla multilanguage value. */
   localizedString(e) {
-    return J(e, this._lang());
+    return Z(e, this._lang());
   }
   /** Dropdown-list values from settings may come as [{ label, value }]. */
   _pickValue(e, t) {
@@ -55,7 +55,7 @@ class Q extends K {
   }
   /** See module-level toLatinDigits; exposed for subclasses. */
   _toLatinDigits(e) {
-    return D(e);
+    return R(e);
   }
   /**
    * The inverse: render a number in the digits the store's language uses, so a
@@ -75,8 +75,8 @@ class Q extends K {
    * and drop the characters that would break a URL fragment or a selector.
    */
   _slugify(e, t) {
-    var i;
-    return (typeof e == "string" ? e : Array.isArray(e) ? String(((i = e[0]) == null ? void 0 : i.value) ?? "") : "").trim().replace(/^#+/, "").replace(/\s+/g, "-").replace(/["'<>&#?/\\%]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || t;
+    var a;
+    return (typeof e == "string" ? e : Array.isArray(e) ? String(((a = e[0]) == null ? void 0 : a.value) ?? "") : "").trim().replace(/^#+/, "").replace(/\s+/g, "-").replace(/["'<>&#?/\\%]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || t;
   }
   /**
    * Publish this component as a linkable page section.
@@ -96,23 +96,23 @@ class Q extends K {
    * @param navOffset px of breathing room above the section when scrolled to
    */
   _syncAnchor(e, t, n = 24) {
-    const a = this._slugify(e, t);
-    if (!a || a === this._anchorBase) return;
-    this._anchorBase = a;
-    let i = a;
-    for (let c = 2; ; c++) {
-      const s = document.getElementById(i);
-      if (!s || s === this) break;
-      i = `${a}-${c}`;
+    const i = this._slugify(e, t);
+    if (!i || i === this._anchorBase) return;
+    this._anchorBase = i;
+    let a = i;
+    for (let d = 2; ; d++) {
+      const c = document.getElementById(a);
+      if (!c || c === this) break;
+      a = `${i}-${d}`;
     }
-    if (this.id = i, this.style.scrollMarginTop = `${n}px`, this._anchorDeepLinked) return;
+    if (this.id = a, this.style.scrollMarginTop = `${n}px`, this._anchorDeepLinked) return;
     let r = "";
     try {
       r = decodeURIComponent(location.hash.slice(1));
     } catch {
       r = location.hash.slice(1);
     }
-    r && r === i && (this._anchorDeepLinked = !0, requestAnimationFrame(
+    r && r === a && (this._anchorDeepLinked = !0, requestAnimationFrame(
       () => this.scrollIntoView({ block: "start", behavior: "auto" })
     ));
   }
@@ -127,15 +127,15 @@ class Q extends K {
       n = decodeURIComponent(n);
     } catch {
     }
-    const a = document.getElementById(n);
-    if (!a) return;
+    const i = document.getElementById(n);
+    if (!i) return;
     e.preventDefault();
-    const i = window.matchMedia(
+    const a = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    a.scrollIntoView({
+    i.scrollIntoView({
       block: "start",
-      behavior: i ? "auto" : "smooth"
+      behavior: a ? "auto" : "smooth"
     }), history.replaceState(null, "", `#${n}`);
   }
   /** Coerce a config number that may arrive as a string (Arabic-Indic
@@ -143,7 +143,7 @@ class Q extends K {
   _num(e, t) {
     if (typeof e == "number" && !Number.isNaN(e)) return e;
     if (typeof e == "string" && e.trim() !== "") {
-      const n = Number(D(e.trim()));
+      const n = Number(R(e.trim()));
       if (!Number.isNaN(n)) return n;
     }
     if (Array.isArray(e) && e.length > 0) {
@@ -153,7 +153,22 @@ class Q extends K {
     return t;
   }
 }
-const Z = W`
+function A(o, e) {
+  if (e !== "#fast-checkout" || o.defaultPrevented || o.button !== 0 || o.altKey || o.ctrlKey || o.metaKey || o.shiftKey || document.getElementById("fast-checkout"))
+    return;
+  const t = document.querySelector(".s-block--fast-checkout");
+  if (t && window.innerWidth >= 1024 && t.dataset.layout !== "side-drawer") {
+    o.preventDefault();
+    const n = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    t.scrollIntoView({
+      block: "center",
+      behavior: n ? "auto" : "smooth"
+    });
+    return;
+  }
+  !t && !document.getElementById("options-drawer-title") || (o.preventDefault(), window.dispatchEvent(new CustomEvent("open-checkout-drawer")));
+}
+const te = J`
   :host {
     /* Inherits from the theme so Arabic font, brand colours, and dir flow through. */
     display: block;
@@ -881,12 +896,12 @@ const Z = W`
     .hero[data-align-h="end"]    .ctas { align-items: flex-end; }
   }
 `;
-var ee = Object.defineProperty, _ = (l, e, t, n) => {
-  for (var a = void 0, i = l.length - 1, r; i >= 0; i--)
-    (r = l[i]) && (a = r(e, t, a) || a);
-  return a && ee(e, t, a), a;
+var ne = Object.defineProperty, _ = (o, e, t, n) => {
+  for (var i = void 0, a = o.length - 1, r; a >= 0; a--)
+    (r = o[a]) && (i = r(e, t, i) || i);
+  return i && ne(e, t, i), i;
 };
-const A = class A extends Q {
+const V = class V extends ee {
   constructor() {
     super(...arguments), this._videoFailed = !1, this._animState = "ready", this._isDesktop = !1, this._menuOpen = !1, this._prevBodyOverflow = null, this._videoEl = null, this._videoGeneration = 0, this._lastVideoSrc = "", this._fallbackTimer = null, this._autoplayCheckTimer = null, this._io = null, this._inView = !0, this._rafId = null, this._navPastHero = !1, this._navRafId = null, this._closeMenu = () => {
       this._menuOpen = !1;
@@ -945,8 +960,8 @@ const A = class A extends Q {
       e.bg_fill_type,
       n ? "gradient" : "solid"
     ) !== "gradient" || !n) return t || n;
-    const i = this._pickValue(e.gradient_type, "linear"), r = typeof e.gradient_angle == "number" ? e.gradient_angle : 135;
-    switch (i) {
+    const a = this._pickValue(e.gradient_type, "linear"), r = typeof e.gradient_angle == "number" ? e.gradient_angle : 135;
+    switch (a) {
       case "radial":
         return `radial-gradient(circle at center, ${t} 0%, ${n} 100%)`;
       case "radial-corner":
@@ -973,10 +988,10 @@ const A = class A extends Q {
     if (!e) return "";
     const t = Array.isArray(e) ? e[0] : e;
     if (!t) return "";
-    const a = (typeof t == "string" ? t : typeof t == "object" ? String(
+    const i = (typeof t == "string" ? t : typeof t == "object" ? String(
       t.url ?? t.value ?? ""
     ) : "").trim();
-    return a && a !== "#" ? a : "";
+    return i && i !== "#" ? i : "";
   }
   /** Resolve one nav row to a label + href, or null when it can't render. */
   _resolveNavItem(e) {
@@ -984,11 +999,11 @@ const A = class A extends Q {
     if (!t) return null;
     const n = this._pickValue(e == null ? void 0 : e.target, "custom");
     if (n === "link") {
-      const i = this._resolveLink(e == null ? void 0 : e.link);
-      return i ? { localizedLabel: t, href: i } : null;
+      const a = this._resolveLink(e == null ? void 0 : e.link);
+      return a ? { localizedLabel: t, href: a } : null;
     }
-    const a = n === "custom" ? this._slugify(e == null ? void 0 : e.section_custom, "") : this._slugify(n, "");
-    return a ? { localizedLabel: t, href: `#${a}` } : null;
+    const i = n === "custom" ? this._slugify(e == null ? void 0 : e.section_custom, "") : this._slugify(n, "");
+    return i ? { localizedLabel: t, href: `#${i}` } : null;
   }
   /**
    * Which of the three bar shapes the merchant picked.
@@ -1059,11 +1074,11 @@ const A = class A extends Q {
    * each column its width share (the bigger share goes to whatever the ratio names).
    */
   _resolveSplit(e, t) {
-    const a = this._dir() === "ltr" ? e === "left" : e === "right", i = "1.25fr", r = "1fr", c = t === "media" ? i : r, s = t === "content" ? i : r;
+    const i = this._dir() === "ltr" ? e === "left" : e === "right", a = "1.25fr", r = "1fr", d = t === "media" ? a : r, c = t === "content" ? a : r;
     return {
-      mediaCol: a ? "start" : "end",
-      startFr: a ? c : s,
-      endFr: a ? s : c
+      mediaCol: i ? "start" : "end",
+      startFr: i ? d : c,
+      endFr: i ? c : d
     };
   }
   // ------------------------------------------------------------
@@ -1087,11 +1102,11 @@ const A = class A extends Q {
   firstUpdated() {
   }
   updated() {
-    var n, a;
+    var n, i;
     this._syncParallax(), this._syncNavScroll(), this.toggleAttribute(
       "nav-fixed",
       this._navEnabled() && ((n = this.config) == null ? void 0 : n.nav_fixed) === !0
-    ), this._syncAnchor((a = this.config) == null ? void 0 : a.anchor_id, "hero"), this._syncScrollLock();
+    ), this._syncAnchor((i = this.config) == null ? void 0 : i.anchor_id, "hero"), this._syncScrollLock();
     const e = this.renderRoot.querySelector("video");
     if (!e) {
       this._videoEl = null;
@@ -1114,38 +1129,38 @@ const A = class A extends Q {
     this._videoEl = e;
     const t = ++this._videoGeneration;
     let n = !1;
-    const a = () => {
+    const i = () => {
       t === this._videoGeneration && (n || (n = !0, this._fallbackTimer && (clearTimeout(this._fallbackTimer), this._fallbackTimer = null)));
-    }, i = () => {
-      t === this._videoGeneration && (a(), this._videoFailed = !0);
+    }, a = () => {
+      t === this._videoGeneration && (i(), this._videoFailed = !0);
     };
-    e.addEventListener("playing", a, { once: !0 }), e.addEventListener("canplaythrough", a, { once: !0 }), e.addEventListener("error", i, { once: !0 }), e.addEventListener("abort", i, { once: !0 });
+    e.addEventListener("playing", i, { once: !0 }), e.addEventListener("canplaythrough", i, { once: !0 }), e.addEventListener("error", a, { once: !0 }), e.addEventListener("abort", a, { once: !0 });
     const r = () => {
-      e.currentTime > 0 && (a(), e.removeEventListener("timeupdate", r));
+      e.currentTime > 0 && (i(), e.removeEventListener("timeupdate", r));
     };
     e.addEventListener("timeupdate", r);
-    const c = () => {
+    const d = () => {
       var g;
-      t === this._videoGeneration && (a(), ((g = this.config) == null ? void 0 : g.battery_saver_fallback) !== !1 && this._currentImageUrl() && (this._videoFailed = !0));
+      t === this._videoGeneration && (i(), ((g = this.config) == null ? void 0 : g.battery_saver_fallback) !== !1 && this._currentImageUrl() && (this._videoFailed = !0));
     };
-    let s = 0;
-    const m = () => {
+    let c = 0;
+    const p = () => {
       if (t === this._videoGeneration && !(!e.isConnected || !e.paused || e.currentTime > 0)) {
         if (e.readyState >= 2) {
-          c();
+          d();
           return;
         }
-        ++s < 10 && (this._autoplayCheckTimer = window.setTimeout(m, 1500));
+        ++c < 10 && (this._autoplayCheckTimer = window.setTimeout(p, 1500));
       }
     }, $ = () => {
       if (t !== this._videoGeneration) return;
       const g = e.play();
       g && typeof g.then == "function" && g.catch((y) => {
-        (y == null ? void 0 : y.name) === "NotAllowedError" ? c() : i();
-      }), this._autoplayCheckTimer && clearTimeout(this._autoplayCheckTimer), this._autoplayCheckTimer = window.setTimeout(m, 2e3);
+        (y == null ? void 0 : y.name) === "NotAllowedError" ? d() : a();
+      }), this._autoplayCheckTimer && clearTimeout(this._autoplayCheckTimer), this._autoplayCheckTimer = window.setTimeout(p, 2e3);
     };
     e.readyState >= 1 ? $() : e.addEventListener("loadedmetadata", $, { once: !0 }), this._fallbackTimer = window.setTimeout(() => {
-      t === this._videoGeneration && (n || i());
+      t === this._videoGeneration && (n || a());
     }, this._pickVideoTimeout());
   }
   // ------------------------------------------------------------
@@ -1208,7 +1223,7 @@ const A = class A extends Q {
     let t = !1;
     this._onScroll = () => {
       t || !this._inView || (t = !0, this._rafId = requestAnimationFrame(() => {
-        const n = this.getBoundingClientRect(), a = window.innerHeight || 800, i = (n.top + n.height / 2 - a / 2) / a, r = Math.max(-1, Math.min(1, i)) * 80;
+        const n = this.getBoundingClientRect(), i = window.innerHeight || 800, a = (n.top + n.height / 2 - i / 2) / i, r = Math.max(-1, Math.min(1, a)) * 80;
         e.style.setProperty("--gh-parallax", `${-r}px`), t = !1;
       }));
     }, window.addEventListener("scroll", this._onScroll, { passive: !0 }), this._onScroll();
@@ -1221,56 +1236,56 @@ const A = class A extends Q {
   // Render
   // ------------------------------------------------------------
   render() {
-    const e = this.config || {}, t = this._pickValue(e.height_mobile, "medium"), n = this._pickValue(e.height_desktop, "inherit"), a = this._isDesktop && n !== "inherit" ? n : t, i = this._pickValue(e.align_h, "center"), r = this._pickValue(e.align_v, "bottom"), c = this._pickValue(e.text_theme, "light"), s = this._pickValue(e.overlay_style, "dark-bottom"), m = this._pickValue(e.overlay_intensity, "medium"), $ = this._overlayAlpha(m), g = e.enable_entrance_anim !== !1, y = !!e.enable_ken_burns, E = !!e.enable_parallax, V = this._pickValue(e.desktop_layout, "background"), F = this._pickValue(e.split_media_side, "left"), R = this._pickValue(e.split_ratio, "equal"), U = this._pickValue(
+    const e = this.config || {}, t = this._pickValue(e.height_mobile, "medium"), n = this._pickValue(e.height_desktop, "inherit"), i = this._isDesktop && n !== "inherit" ? n : t, a = this._pickValue(e.align_h, "center"), r = this._pickValue(e.align_v, "bottom"), d = this._pickValue(e.text_theme, "light"), c = this._pickValue(e.overlay_style, "dark-bottom"), p = this._pickValue(e.overlay_intensity, "medium"), $ = this._overlayAlpha(p), g = e.enable_entrance_anim !== !1, y = !!e.enable_ken_burns, I = !!e.enable_parallax, N = this._pickValue(e.desktop_layout, "background"), U = this._pickValue(e.split_media_side, "left"), H = this._pickValue(e.split_ratio, "equal"), Y = this._pickValue(
       e.split_text_theme,
       "light"
-    ), p = V === "split" ? this._resolveSplit(F, R) : null, f = e.enable_custom_colors === !0, N = this.localizedString(e.eyebrow), I = this.localizedString(e.headline) || "Welcome", O = this.localizedString(e.subtitle), S = this.localizedString(e.primary_label), j = (Array.isArray(e.trust_points) ? e.trust_points : []).map((d) => this.localizedString(d == null ? void 0 : d.text)).filter(Boolean).slice(0, 3), C = this._mode, B = this._buildBackground(), Y = [
+    ), f = N === "split" ? this._resolveSplit(U, H) : null, v = e.enable_custom_colors === !0, B = this.localizedString(e.eyebrow), M = this.localizedString(e.headline) || "Welcome", P = this.localizedString(e.subtitle), S = this.localizedString(e.primary_label), L = typeof e.primary_url == "string" && e.primary_url.trim() || "#", O = (Array.isArray(e.trust_points) ? e.trust_points : []).map((l) => this.localizedString(l == null ? void 0 : l.text)).filter(Boolean).slice(0, 3), C = this._mode, j = this._buildBackground(), K = [
       `--gh-overlay-a: ${$}`,
       e.nav_scrolled_bg ? `--gh-nav-scrolled-bg: ${e.nav_scrolled_bg}` : "",
       e.nav_scrolled_color ? `--gh-nav-scrolled-fg: ${e.nav_scrolled_color}` : "",
       e.content_max_width ? `--gh-content-max: ${e.content_max_width}px` : "",
-      B ? `--gh-bg: ${B}` : "",
-      p ? `--gh-split-start: ${p.startFr}` : "",
-      p ? `--gh-split-end: ${p.endFr}` : "",
-      p && e.split_content_bg ? `--gh-split-content-bg: ${e.split_content_bg}` : "",
-      f && e.title_color ? `--gh-title-color: ${e.title_color}` : "",
-      f && e.eyebrow_color ? `--gh-eyebrow-color: ${e.eyebrow_color}` : "",
-      f && e.subtitle_color ? `--gh-subtitle-color: ${e.subtitle_color}` : "",
-      f && e.button_bg_color ? `--gh-btn-bg: ${e.button_bg_color}` : "",
-      f && e.button_text_color ? `--gh-btn-fg: ${e.button_text_color}` : ""
-    ].filter(Boolean).join("; "), H = [
+      j ? `--gh-bg: ${j}` : "",
+      f ? `--gh-split-start: ${f.startFr}` : "",
+      f ? `--gh-split-end: ${f.endFr}` : "",
+      f && e.split_content_bg ? `--gh-split-content-bg: ${e.split_content_bg}` : "",
+      v && e.title_color ? `--gh-title-color: ${e.title_color}` : "",
+      v && e.eyebrow_color ? `--gh-eyebrow-color: ${e.eyebrow_color}` : "",
+      v && e.subtitle_color ? `--gh-subtitle-color: ${e.subtitle_color}` : "",
+      v && e.button_bg_color ? `--gh-btn-bg: ${e.button_bg_color}` : "",
+      v && e.button_text_color ? `--gh-btn-fg: ${e.button_text_color}` : ""
+    ].filter(Boolean).join("; "), G = [
       "bg",
       C === "gradient" ? "is-gradient" : "",
       C === "image" && y ? "is-ken-burns" : "",
-      E ? "is-parallax" : ""
-    ].filter(Boolean).join(" "), M = this._navEnabled(), G = this._navLayout(), v = M ? this._navItems() : [], w = (e.nav_logo || "").trim(), k = this.localizedString(e.nav_store_name), T = M && (v.length > 0 || !!w || !!k), L = T && e.nav_fixed === !0, b = T && e.nav_show_cta !== !1 && S ? { localizedLabel: S, href: e.primary_url || "#" } : null, P = (d) => o`
+      I ? "is-parallax" : ""
+    ].filter(Boolean).join(" "), q = this._navEnabled(), W = this._navLayout(), b = q ? this._navItems() : [], w = (e.nav_logo || "").trim(), k = this.localizedString(e.nav_store_name), T = q && (b.length > 0 || !!w || !!k), z = T && e.nav_fixed === !0, m = T && e.nav_show_cta !== !1 && S ? { localizedLabel: S, href: L } : null, D = (l) => s`
       <a
-        href=${d.href}
-        @click=${(z) => this._onNavLinkClick(z, d.href)}
-        >${d.localizedLabel}</a
+        href=${l.href}
+        @click=${(E) => this._onNavLinkClick(E, l.href)}
+        >${l.localizedLabel}</a
       >
     `;
-    return o`
+    return s`
       <section
         class="hero"
-        style=${Y}
+        style=${K}
         data-has-nav=${T ? "on" : "off"}
-        data-nav-fixed=${L ? "on" : "off"}
-        data-height=${a}
-        data-layout=${V}
-        data-media-col=${p ? p.mediaCol : "start"}
-        data-split-text-theme=${U}
-        data-custom-colors=${f ? "on" : "off"}
-        data-align-h=${i}
+        data-nav-fixed=${z ? "on" : "off"}
+        data-height=${i}
+        data-layout=${N}
+        data-media-col=${f ? f.mediaCol : "start"}
+        data-split-text-theme=${Y}
+        data-custom-colors=${v ? "on" : "off"}
+        data-align-h=${a}
         data-align-v=${r}
-        data-text-theme=${c}
-        aria-label=${I}
+        data-text-theme=${d}
+        aria-label=${M}
       >
-        <div class=${H}>
-          ${C === "video" ? o`
+        <div class=${G}>
+          ${C === "video" ? s`
                 <video
                   src=${this._currentVideoUrl()}
-                  poster=${q(this._currentImageUrl() || void 0)}
+                  poster=${F(this._currentImageUrl() || void 0)}
                   ?autoplay=${e.video_autoplay !== !1}
                   ?loop=${e.video_loop !== !1}
                   ?muted=${e.video_muted !== !1}
@@ -1279,11 +1294,11 @@ const A = class A extends Q {
                   webkit-playsinline
                   preload="auto"
                 ></video>
-              ` : C === "image" ? o`
+              ` : C === "image" ? s`
                 <picture>
-                  ${e.background_image_desktop ? o`<source media="(min-width: 768px)" srcset=${e.background_image_desktop}>` : h}
+                  ${e.background_image_desktop ? s`<source media="(min-width: 768px)" srcset=${e.background_image_desktop}>` : h}
                   <img
-                    src=${q(
+                    src=${F(
       e.background_image || e.background_image_desktop || void 0
     )}
                     alt=""
@@ -1293,39 +1308,42 @@ const A = class A extends Q {
                   />
                 </picture>
               ` : h}
-          ${s !== "none" ? o`<div class="overlay" data-style=${s}></div>` : h}
+          ${c !== "none" ? s`<div class="overlay" data-style=${c}></div>` : h}
         </div>
 
-        ${T ? o`
+        ${T ? s`
               <nav
                 class="nav"
                 data-border=${e.nav_border ? "on" : "off"}
-                data-fixed=${L ? "on" : "off"}
-                data-scrolled=${L && this._navPastHero ? "on" : "off"}
+                data-fixed=${z ? "on" : "off"}
+                data-scrolled=${z && this._navPastHero ? "on" : "off"}
                 data-anim=${g ? this._animState : "in"}
               >
                 <div
                   class="nav-inner"
-                  data-logo=${G === "logo_only_center" ? "center" : "start"}
+                  data-logo=${W === "logo_only_center" ? "center" : "start"}
                 >
                   <a class="nav-logo" href=${e.nav_home_url || "#"}>
-                    ${w ? o`<img
+                    ${w ? s`<img
                           src=${w}
                           alt=${k || "logo"}
-                        />` : o`<span>${k}</span>`}
+                        />` : s`<span>${k}</span>`}
                   </a>
 
-                  ${v.length ? o`
+                  ${b.length ? s`
                         <ul class="nav-links">
-                          ${v.map((d) => o`<li>${P(d)}</li>`)}
+                          ${b.map((l) => s`<li>${D(l)}</li>`)}
                         </ul>
                       ` : h}
 
                   <div class="nav-actions">
-                    ${b ? o`<a class="btn btn-primary nav-cta" href=${b.href}
-                          >${b.localizedLabel}</a
+                    ${m ? s`<a
+                          class="btn btn-primary nav-cta"
+                          href=${m.href}
+                          @click=${(l) => A(l, m.href)}
+                          >${m.localizedLabel}</a
                         >` : h}
-                    ${v.length ? o`
+                    ${b.length ? s`
                           <button
                             class="nav-burger"
                             type="button"
@@ -1352,7 +1370,7 @@ const A = class A extends Q {
                        stays put instead of being replaced by a bare list. -->
                   <div class="menu-head">
                     <span class="menu-brand">
-                      ${w ? o`<img src=${w} alt=${k || "logo"} />` : o`<span>${k}</span>`}
+                      ${w ? s`<img src=${w} alt=${k || "logo"} />` : s`<span>${k}</span>`}
                     </span>
                     <button
                       class="menu-close"
@@ -1366,13 +1384,18 @@ const A = class A extends Q {
                     </button>
                   </div>
                   <ul class="menu-links">
-                    ${v.map(
-      (d, z) => o`<li style=${`--i:${z}`}>${P(d)}</li>`
+                    ${b.map(
+      (l, E) => s`<li style=${`--i:${E}`}>${D(l)}</li>`
     )}
                   </ul>
-                  ${b ? o`<div class="menu-cta" style=${`--i:${v.length}`}>
-                        <a class="btn btn-primary" href=${b.href}
-                          >${b.localizedLabel}</a
+                  ${m ? s`<div class="menu-cta" style=${`--i:${b.length}`}>
+                        <a
+                          class="btn btn-primary"
+                          href=${m.href}
+                          @click=${(l) => {
+      A(l, m.href), l.defaultPrevented && (this._closeMenu(), this._syncScrollLock());
+    }}
+                          >${m.localizedLabel}</a
                         >
                       </div>` : h}
                 </div>
@@ -1381,23 +1404,24 @@ const A = class A extends Q {
 
         <div class="content-wrap">
           <div class="content" data-anim=${g ? this._animState : "in"}>
-            ${N ? o`<p class="eyebrow">${N}</p>` : h}
-            <h1 class="headline">${I}</h1>
-            ${O ? o`<p class="subtitle">${O}</p>` : h}
-            ${S ? o`
+            ${B ? s`<p class="eyebrow">${B}</p>` : h}
+            <h1 class="headline">${M}</h1>
+            ${P ? s`<p class="subtitle">${P}</p>` : h}
+            ${S ? s`
                   <div class="ctas">
                     <a
                       class="btn ${e.primary_outline ? "btn-outline" : "btn-primary"}"
-                      href=${e.primary_url || "#"}
+                      href=${L}
+                      @click=${(l) => A(l, L)}
                     >
                       ${S}
                     </a>
                   </div>
                 ` : h}
-            ${j.length ? o`
+            ${O.length ? s`
                   <ul class="trust">
-                    ${j.map(
-      (d) => o`
+                    ${O.map(
+      (l) => s`
                         <li class="trust-item">
                           <svg
                             class="trust-icon"
@@ -1413,7 +1437,7 @@ const A = class A extends Q {
                               stroke-linejoin="round"
                             />
                           </svg>
-                          <span>${d}</span>
+                          <span>${l}</span>
                         </li>
                       `
     )}
@@ -1425,10 +1449,10 @@ const A = class A extends Q {
     `;
   }
 };
-A.styles = Z;
-let u = A;
+V.styles = te;
+let u = V;
 _([
-  X({ type: Object })
+  Q({ type: Object })
 ], u.prototype, "config");
 _([
   x()

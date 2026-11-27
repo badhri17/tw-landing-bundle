@@ -1,16 +1,16 @@
-import { LitElement as D, css as T, nothing as s, html as c } from "lit";
-import { property as A } from "lit/decorators.js";
+import { LitElement as D, css as I, nothing as s, html as c } from "lit";
+import { property as P } from "lit/decorators.js";
 import { ifDefined as w } from "lit/directives/if-defined.js";
-function P(n, t) {
-  if (typeof n == "string") return n;
-  if (!n || typeof n != "object") return "";
-  const i = n[t] || n.ar || n.en || "";
-  return typeof i == "string" ? i.trim() : "";
+function T(r, t) {
+  if (typeof r == "string") return r;
+  if (!r || typeof r != "object") return "";
+  const e = r[t] || r.ar || r.en || "";
+  return typeof e == "string" ? e.trim() : "";
 }
-function x(n) {
-  return n.replace(/[٠-٩]/g, (t) => String(t.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (t) => String(t.charCodeAt(0) - 1776));
+function x(r) {
+  return r.replace(/[٠-٩]/g, (t) => String(t.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (t) => String(t.charCodeAt(0) - 1776));
 }
-class I extends D {
+class A extends D {
   constructor() {
     super(...arguments), this._anchorBase = "", this._anchorDeepLinked = !1;
   }
@@ -21,17 +21,17 @@ class I extends D {
    * component file executes.
    */
   static registerSallaComponent(t) {
-    const i = String(t || "").trim(), e = i.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), a = e.includes("-") ? e : `salla-${e || "component"}`, r = () => `${a}-${Math.random().toString(36).substring(2, 8)}`, o = () => {
+    const e = String(t || "").trim(), i = e.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), a = i.includes("-") ? i : `salla-${i || "component"}`, o = () => `${a}-${Math.random().toString(36).substring(2, 8)}`, n = () => {
       var p;
       const d = (p = window.Salla) == null ? void 0 : p.bundles;
-      return d && typeof d.registerComponent == "function" ? (d.registerComponent(i, {
+      return d && typeof d.registerComponent == "function" ? (d.registerComponent(e, {
         component: this,
-        dynamicTagName: r()
+        dynamicTagName: o()
       }), !0) : !1;
     };
-    if (o()) return;
+    if (n()) return;
     const h = window.setInterval(() => {
-      o() && window.clearInterval(h);
+      n() && window.clearInterval(h);
     }, 100);
     window.setTimeout(() => window.clearInterval(h), 5e3);
   }
@@ -41,17 +41,17 @@ class I extends D {
   }
   /** Pull the store-language string out of a Salla multilanguage value. */
   localizedString(t) {
-    return P(t, this._lang());
+    return T(t, this._lang());
   }
   /** Dropdown-list values from settings may come as [{ label, value }]. */
-  _pickValue(t, i) {
+  _pickValue(t, e) {
     if (typeof t == "string" && t) return t;
     if (Array.isArray(t) && t.length > 0) {
-      const e = t[0];
-      if (e && typeof e.value == "string" && e.value)
-        return e.value;
+      const i = t[0];
+      if (i && typeof i.value == "string" && i.value)
+        return i.value;
     }
-    return i;
+    return e;
   }
   /** See module-level toLatinDigits; exposed for subclasses. */
   _toLatinDigits(t) {
@@ -65,7 +65,7 @@ class I extends D {
   _localeNum(t) {
     return this._lang() !== "ar" ? String(t) : String(t).replace(
       /\d/g,
-      (i) => String.fromCharCode(1632 + Number(i))
+      (e) => String.fromCharCode(1632 + Number(e))
     );
   }
   /**
@@ -74,9 +74,9 @@ class I extends D {
    * getElementById — so we only strip the leading `#`, collapse whitespace,
    * and drop the characters that would break a URL fragment or a selector.
    */
-  _slugify(t, i) {
-    var r;
-    return (typeof t == "string" ? t : Array.isArray(t) ? String(((r = t[0]) == null ? void 0 : r.value) ?? "") : "").trim().replace(/^#+/, "").replace(/\s+/g, "-").replace(/["'<>&#?/\\%]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || i;
+  _slugify(t, e) {
+    var o;
+    return (typeof t == "string" ? t : Array.isArray(t) ? String(((o = t[0]) == null ? void 0 : o.value) ?? "") : "").trim().replace(/^#+/, "").replace(/\s+/g, "-").replace(/["'<>&#?/\\%]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || e;
   }
   /**
    * Publish this component as a linkable page section.
@@ -95,24 +95,24 @@ class I extends D {
    * @param fallback  component's default slug, e.g. "collection"
    * @param navOffset px of breathing room above the section when scrolled to
    */
-  _syncAnchor(t, i, e = 24) {
-    const a = this._slugify(t, i);
+  _syncAnchor(t, e, i = 24) {
+    const a = this._slugify(t, e);
     if (!a || a === this._anchorBase) return;
     this._anchorBase = a;
-    let r = a;
+    let o = a;
     for (let h = 2; ; h++) {
-      const d = document.getElementById(r);
+      const d = document.getElementById(o);
       if (!d || d === this) break;
-      r = `${a}-${h}`;
+      o = `${a}-${h}`;
     }
-    if (this.id = r, this.style.scrollMarginTop = `${e}px`, this._anchorDeepLinked) return;
-    let o = "";
+    if (this.id = o, this.style.scrollMarginTop = `${i}px`, this._anchorDeepLinked) return;
+    let n = "";
     try {
-      o = decodeURIComponent(location.hash.slice(1));
+      n = decodeURIComponent(location.hash.slice(1));
     } catch {
-      o = location.hash.slice(1);
+      n = location.hash.slice(1);
     }
-    o && o === r && (this._anchorDeepLinked = !0, requestAnimationFrame(
+    n && n === o && (this._anchorDeepLinked = !0, requestAnimationFrame(
       () => this.scrollIntoView({ block: "start", behavior: "auto" })
     ));
   }
@@ -120,40 +120,55 @@ class I extends D {
    * Handle a click on an in-page anchor link. Returns nothing and leaves the
    * event alone for real URLs, so the same handler can sit on every nav link.
    */
-  _scrollToAnchor(t, i) {
-    if (!i.startsWith("#") || i === "#") return;
-    let e = i.slice(1);
+  _scrollToAnchor(t, e) {
+    if (!e.startsWith("#") || e === "#") return;
+    let i = e.slice(1);
     try {
-      e = decodeURIComponent(e);
+      i = decodeURIComponent(i);
     } catch {
     }
-    const a = document.getElementById(e);
+    const a = document.getElementById(i);
     if (!a) return;
     t.preventDefault();
-    const r = window.matchMedia(
+    const o = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     a.scrollIntoView({
       block: "start",
-      behavior: r ? "auto" : "smooth"
-    }), history.replaceState(null, "", `#${e}`);
+      behavior: o ? "auto" : "smooth"
+    }), history.replaceState(null, "", `#${i}`);
   }
   /** Coerce a config number that may arrive as a string (Arabic-Indic
       digits included) or as a [{ value }] dropdown selection. */
-  _num(t, i) {
+  _num(t, e) {
     if (typeof t == "number" && !Number.isNaN(t)) return t;
     if (typeof t == "string" && t.trim() !== "") {
-      const e = Number(x(t.trim()));
-      if (!Number.isNaN(e)) return e;
+      const i = Number(x(t.trim()));
+      if (!Number.isNaN(i)) return i;
     }
     if (Array.isArray(t) && t.length > 0) {
-      const e = t[0];
-      if ((e == null ? void 0 : e.value) !== void 0) return this._num(e.value, i);
+      const i = t[0];
+      if ((i == null ? void 0 : i.value) !== void 0) return this._num(i.value, e);
     }
-    return i;
+    return e;
   }
 }
-const L = T`
+function E(r, t) {
+  if (t !== "#fast-checkout" || r.defaultPrevented || r.button !== 0 || r.altKey || r.ctrlKey || r.metaKey || r.shiftKey || document.getElementById("fast-checkout"))
+    return;
+  const e = document.querySelector(".s-block--fast-checkout");
+  if (e && window.innerWidth >= 1024 && e.dataset.layout !== "side-drawer") {
+    r.preventDefault();
+    const i = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    e.scrollIntoView({
+      block: "center",
+      behavior: i ? "auto" : "smooth"
+    });
+    return;
+  }
+  !e && !document.getElementById("options-drawer-title") || (r.preventDefault(), window.dispatchEvent(new CustomEvent("open-checkout-drawer")));
+}
+const L = I`
   :host {
     display: block;
     width: 100%;
@@ -451,12 +466,12 @@ const L = T`
     .cta { transition: none; }
   }
 `;
-var N = Object.defineProperty, V = (n, t, i, e) => {
-  for (var a = void 0, r = n.length - 1, o; r >= 0; r--)
-    (o = n[r]) && (a = o(t, i, a) || a);
-  return a && N(t, i, a), a;
+var N = Object.defineProperty, V = (r, t, e, i) => {
+  for (var a = void 0, o = r.length - 1, n; o >= 0; o--)
+    (n = r[o]) && (a = n(t, e, a) || a);
+  return a && N(t, e, a), a;
 };
-const E = {
+const U = {
   compact: "220px",
   medium: "320px",
   large: "440px",
@@ -466,25 +481,25 @@ const E = {
   medium: "420px",
   large: "560px",
   screen: "75svh"
-}, b = class b extends I {
+}, b = class b extends A {
   updated() {
     var t;
     this._syncAnchor((t = this.config) == null ? void 0 : t.anchor_id, "flexible-banner-content");
   }
   _renderContent(t) {
-    const i = !!t.currentPrice || !!t.oldPrice, e = !!t.ctaLabel && !!t.ctaUrl;
+    const e = !!t.currentPrice || !!t.oldPrice, i = !!t.ctaLabel && !!t.ctaUrl;
     return c`
       <div class="copy">
         ${t.localizedTitle ? c`<h2 class="title">${t.localizedTitle}</h2>` : s}
         ${t.localizedDescription ? c`<p class="description">${t.localizedDescription}</p>` : s}
         ${t.localizedDetails ? c`<p class="details">${t.localizedDetails}</p>` : s}
-        ${i ? c`
+        ${e ? c`
               <div class="prices" aria-label="السعر">
                 ${t.currentPrice ? c`<span class="current-price">${t.currentPrice}</span>` : s}
                 ${t.oldPrice ? c`<span class="old-price">${t.oldPrice}</span>` : s}
               </div>
             ` : s}
-        ${e ? c`
+        ${i ? c`
               <a
                 class="cta"
                 data-style=${t.ctaStyle}
@@ -493,20 +508,22 @@ const E = {
                 rel=${w(
       t.ctaUrl.startsWith("#") ? void 0 : "noopener noreferrer"
     )}
-                @click=${(a) => this._scrollToAnchor(a, t.ctaUrl)}
+                @click=${(a) => {
+      E(a, t.ctaUrl), a.defaultPrevented || this._scrollToAnchor(a, t.ctaUrl);
+    }}
               >${t.ctaLabel}</a>
             ` : s}
       </div>
     `;
   }
   render() {
-    const t = this.config || {}, i = this._pickValue(
+    const t = this.config || {}, e = this._pickValue(
       t.layout_mode,
       "separate"
-    ), e = this._pickValue(t.content_align, "center"), a = this._pickValue(
+    ), i = this._pickValue(t.content_align, "center"), a = this._pickValue(
       t.overlay_vertical,
       "center"
-    ), r = this._pickValue(t.image_fit, "contain"), o = this._pickValue(
+    ), o = this._pickValue(t.image_fit, "contain"), n = this._pickValue(
       t.image_position,
       "center"
     ), h = this._pickValue(
@@ -524,7 +541,7 @@ const E = {
     ), $ = this._pickValue(
       t.cta_style,
       "filled"
-    ), f = typeof t.image == "string" ? t.image.trim() : "", g = i === "overlay" && f ? "overlay" : "separate", y = this.localizedString(t.image_alt), l = {
+    ), f = typeof t.image == "string" ? t.image.trim() : "", g = e === "overlay" && f ? "overlay" : "separate", y = this.localizedString(t.image_alt), l = {
       localizedTitle: this.localizedString(t.title),
       localizedDescription: this.localizedString(t.description),
       localizedDetails: this.localizedString(t.details),
@@ -541,10 +558,10 @@ const E = {
       `--fbc-button-bg:${t.button_background || "#3D230E"}`,
       `--fbc-button-text:${t.button_text_color || "#ffffff"}`,
       `--fbc-overlay:${z}`,
-      `--fbc-height-mobile:${E[h]}`,
+      `--fbc-height-mobile:${U[h]}`,
       `--fbc-height-desktop:${j[d]}`,
-      `--fbc-image-fit:${r}`,
-      `--fbc-image-position:${o}`
+      `--fbc-image-fit:${o}`,
+      `--fbc-image-position:${n}`
     ].join(";");
     return c`
       <section
@@ -572,7 +589,7 @@ const E = {
           ${u ? c`
                 <div
                   class="content ${g === "overlay" ? "overlay-content" : "separate-content"}"
-                  data-align=${e}
+                  data-align=${i}
                   data-vertical=${a}
                 >
                   ${this._renderContent(l)}
@@ -586,7 +603,7 @@ const E = {
 b.styles = L;
 let m = b;
 V([
-  A({ type: Object })
+  P({ type: Object })
 ], m.prototype, "config");
 typeof m < "u" && m.registerSallaComponent("salla-flexible-banner-content");
 export {

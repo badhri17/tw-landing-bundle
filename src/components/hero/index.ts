@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { GrowthElement } from "../../shared/growth-element";
+import { handleFastCheckoutClick } from "../../shared/fast-checkout";
 import type {
   HeroConfig,
   HeroHeight,
@@ -697,6 +698,8 @@ export default class GrowthHero extends GrowthElement {
     const localizedHeadline = this.localizedString(c.headline) || "Welcome";
     const localizedSubtitle = this.localizedString(c.subtitle);
     const localizedPrimaryLabel = this.localizedString(c.primary_label);
+    const primaryHref =
+      typeof c.primary_url === "string" ? c.primary_url.trim() || "#" : "#";
 
     const trustPoints = (Array.isArray(c.trust_points) ? c.trust_points : [])
       .map((tp) => this.localizedString(tp?.text))
@@ -751,7 +754,7 @@ export default class GrowthHero extends GrowthElement {
     const navFixed = hasNav && c.nav_fixed === true;
     const navCta =
       hasNav && c.nav_show_cta !== false && localizedPrimaryLabel
-        ? { localizedLabel: localizedPrimaryLabel, href: c.primary_url || "#" }
+        ? { localizedLabel: localizedPrimaryLabel, href: primaryHref }
         : null;
 
     const navLink = (it: ResolvedNavItem) => html`
@@ -850,7 +853,11 @@ export default class GrowthHero extends GrowthElement {
 
                   <div class="nav-actions">
                     ${navCta
-                      ? html`<a class="btn btn-primary nav-cta" href=${navCta.href}
+                      ? html`<a
+                          class="btn btn-primary nav-cta"
+                          href=${navCta.href}
+                          @click=${(event: MouseEvent) =>
+                            handleFastCheckoutClick(event, navCta.href)}
                           >${navCta.localizedLabel}</a
                         >`
                       : nothing}
@@ -907,7 +914,16 @@ export default class GrowthHero extends GrowthElement {
                   </ul>
                   ${navCta
                     ? html`<div class="menu-cta" style=${`--i:${navItems.length}`}>
-                        <a class="btn btn-primary" href=${navCta.href}
+                        <a
+                          class="btn btn-primary"
+                          href=${navCta.href}
+                          @click=${(event: MouseEvent) => {
+                            handleFastCheckoutClick(event, navCta.href);
+                            if (event.defaultPrevented) {
+                              this._closeMenu();
+                              this._syncScrollLock();
+                            }
+                          }}
                           >${navCta.localizedLabel}</a
                         >
                       </div>`
@@ -931,7 +947,9 @@ export default class GrowthHero extends GrowthElement {
                   <div class="ctas">
                     <a
                       class="btn ${c.primary_outline ? "btn-outline" : "btn-primary"}"
-                      href=${c.primary_url || "#"}
+                      href=${primaryHref}
+                      @click=${(event: MouseEvent) =>
+                        handleFastCheckoutClick(event, primaryHref)}
                     >
                       ${localizedPrimaryLabel}
                     </a>

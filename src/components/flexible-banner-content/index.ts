@@ -2,6 +2,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { GrowthElement } from "../../shared/growth-element";
+import { handleFastCheckoutClick } from "../../shared/fast-checkout";
 import { flexibleBannerContentStyles } from "./style";
 import type {
   FlexibleBannerAlign,
@@ -88,7 +89,10 @@ export default class FlexibleBannerContent extends GrowthElement {
                 rel=${ifDefined(
                   values.ctaUrl.startsWith("#") ? undefined : "noopener noreferrer"
                 )}
-                @click=${(event: Event) => this._scrollToAnchor(event, values.ctaUrl)}
+                @click=${(event: MouseEvent) => {
+                  handleFastCheckoutClick(event, values.ctaUrl);
+                  if (!event.defaultPrevented) this._scrollToAnchor(event, values.ctaUrl);
+                }}
               >${values.ctaLabel}</a>
             `
           : nothing}

@@ -2,6 +2,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { GrowthElement } from "../../shared/growth-element";
+import { handleFastCheckoutClick } from "../../shared/fast-checkout";
 import type {
   FinalCtaButtonStyle,
   FinalCtaOverlayStyle,
@@ -188,7 +189,12 @@ export default class GrowthFooter extends GrowthElement {
                     ${
                     finalCtaButtonLabel && finalCtaButtonUrl
                       ? html`
-                          <a class="final-cta-button" href=${finalCtaButtonUrl}>
+                          <a
+                            class="final-cta-button"
+                            href=${finalCtaButtonUrl}
+                            @click=${(event: MouseEvent) =>
+                              handleFastCheckoutClick(event, finalCtaButtonUrl)}
+                          >
                             ${finalCtaButtonLabel}
                           </a>
                         `

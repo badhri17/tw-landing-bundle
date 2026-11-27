@@ -1,16 +1,16 @@
-import { LitElement as B, css as N, html as i, nothing as d } from "lit";
-import { property as A } from "lit/decorators.js";
-import { ifDefined as _ } from "lit/directives/if-defined.js";
-function V(o, t) {
-  if (typeof o == "string") return o;
-  if (!o || typeof o != "object") return "";
-  const e = o[t] || o.ar || o.en || "";
+import { LitElement as j, css as N, html as i, nothing as f } from "lit";
+import { property as V } from "lit/decorators.js";
+import { ifDefined as w } from "lit/directives/if-defined.js";
+function A(n, t) {
+  if (typeof n == "string") return n;
+  if (!n || typeof n != "object") return "";
+  const e = n[t] || n.ar || n.en || "";
   return typeof e == "string" ? e.trim() : "";
 }
-function w(o) {
-  return o.replace(/[٠-٩]/g, (t) => String(t.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (t) => String(t.charCodeAt(0) - 1776));
+function _(n) {
+  return n.replace(/[٠-٩]/g, (t) => String(t.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (t) => String(t.charCodeAt(0) - 1776));
 }
-class L extends B {
+class I extends j {
   constructor() {
     super(...arguments), this._anchorBase = "", this._anchorDeepLinked = !1;
   }
@@ -21,12 +21,12 @@ class L extends B {
    * component file executes.
    */
   static registerSallaComponent(t) {
-    const e = String(t || "").trim(), a = e.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), r = a.includes("-") ? a : `salla-${a || "component"}`, n = () => `${r}-${Math.random().toString(36).substring(2, 8)}`, l = () => {
+    const e = String(t || "").trim(), a = e.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), r = a.includes("-") ? a : `salla-${a || "component"}`, o = () => `${r}-${Math.random().toString(36).substring(2, 8)}`, l = () => {
       var p;
       const s = (p = window.Salla) == null ? void 0 : p.bundles;
       return s && typeof s.registerComponent == "function" ? (s.registerComponent(e, {
         component: this,
-        dynamicTagName: n()
+        dynamicTagName: o()
       }), !0) : !1;
     };
     if (l()) return;
@@ -41,7 +41,7 @@ class L extends B {
   }
   /** Pull the store-language string out of a Salla multilanguage value. */
   localizedString(t) {
-    return V(t, this._lang());
+    return A(t, this._lang());
   }
   /** Dropdown-list values from settings may come as [{ label, value }]. */
   _pickValue(t, e) {
@@ -55,7 +55,7 @@ class L extends B {
   }
   /** See module-level toLatinDigits; exposed for subclasses. */
   _toLatinDigits(t) {
-    return w(t);
+    return _(t);
   }
   /**
    * The inverse: render a number in the digits the store's language uses, so a
@@ -75,8 +75,8 @@ class L extends B {
    * and drop the characters that would break a URL fragment or a selector.
    */
   _slugify(t, e) {
-    var n;
-    return (typeof t == "string" ? t : Array.isArray(t) ? String(((n = t[0]) == null ? void 0 : n.value) ?? "") : "").trim().replace(/^#+/, "").replace(/\s+/g, "-").replace(/["'<>&#?/\\%]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || e;
+    var o;
+    return (typeof t == "string" ? t : Array.isArray(t) ? String(((o = t[0]) == null ? void 0 : o.value) ?? "") : "").trim().replace(/^#+/, "").replace(/\s+/g, "-").replace(/["'<>&#?/\\%]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || e;
   }
   /**
    * Publish this component as a linkable page section.
@@ -99,20 +99,20 @@ class L extends B {
     const r = this._slugify(t, e);
     if (!r || r === this._anchorBase) return;
     this._anchorBase = r;
-    let n = r;
+    let o = r;
     for (let c = 2; ; c++) {
-      const s = document.getElementById(n);
+      const s = document.getElementById(o);
       if (!s || s === this) break;
-      n = `${r}-${c}`;
+      o = `${r}-${c}`;
     }
-    if (this.id = n, this.style.scrollMarginTop = `${a}px`, this._anchorDeepLinked) return;
+    if (this.id = o, this.style.scrollMarginTop = `${a}px`, this._anchorDeepLinked) return;
     let l = "";
     try {
       l = decodeURIComponent(location.hash.slice(1));
     } catch {
       l = location.hash.slice(1);
     }
-    l && l === n && (this._anchorDeepLinked = !0, requestAnimationFrame(
+    l && l === o && (this._anchorDeepLinked = !0, requestAnimationFrame(
       () => this.scrollIntoView({ block: "start", behavior: "auto" })
     ));
   }
@@ -130,12 +130,12 @@ class L extends B {
     const r = document.getElementById(a);
     if (!r) return;
     t.preventDefault();
-    const n = window.matchMedia(
+    const o = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     r.scrollIntoView({
       block: "start",
-      behavior: n ? "auto" : "smooth"
+      behavior: o ? "auto" : "smooth"
     }), history.replaceState(null, "", `#${a}`);
   }
   /** Coerce a config number that may arrive as a string (Arabic-Indic
@@ -143,7 +143,7 @@ class L extends B {
   _num(t, e) {
     if (typeof t == "number" && !Number.isNaN(t)) return t;
     if (typeof t == "string" && t.trim() !== "") {
-      const a = Number(w(t.trim()));
+      const a = Number(_(t.trim()));
       if (!Number.isNaN(a)) return a;
     }
     if (Array.isArray(t) && t.length > 0) {
@@ -153,7 +153,22 @@ class L extends B {
     return e;
   }
 }
-const I = N`
+function L(n, t) {
+  if (t !== "#fast-checkout" || n.defaultPrevented || n.button !== 0 || n.altKey || n.ctrlKey || n.metaKey || n.shiftKey || document.getElementById("fast-checkout"))
+    return;
+  const e = document.querySelector(".s-block--fast-checkout");
+  if (e && window.innerWidth >= 1024 && e.dataset.layout !== "side-drawer") {
+    n.preventDefault();
+    const a = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    e.scrollIntoView({
+      block: "center",
+      behavior: a ? "auto" : "smooth"
+    });
+    return;
+  }
+  !e && !document.getElementById("options-drawer-title") || (n.preventDefault(), window.dispatchEvent(new CustomEvent("open-checkout-drawer")));
+}
+const D = N`
   :host {
     --fcta-footer-overlap: clamp(34px, 6vw, 64px);
 
@@ -631,12 +646,12 @@ const I = N`
     }
   }
 `;
-var D = Object.defineProperty, M = (o, t, e, a) => {
-  for (var r = void 0, n = o.length - 1, l; n >= 0; n--)
-    (l = o[n]) && (r = l(t, e, r) || r);
-  return r && D(t, e, r), r;
+var E = Object.defineProperty, M = (n, t, e, a) => {
+  for (var r = void 0, o = n.length - 1, l; o >= 0; o--)
+    (l = n[o]) && (r = l(t, e, r) || r);
+  return r && E(t, e, r), r;
 };
-const h = class h extends L {
+const u = class u extends I {
   _socials() {
     const t = this.config || {};
     return [
@@ -693,7 +708,7 @@ const h = class h extends L {
     this._syncAnchor((t = this.config) == null ? void 0 : t.anchor_id, "footer");
   }
   render() {
-    const t = this.config || {}, e = t.final_cta_enabled !== !1, a = this.localizedString(t.final_cta_text), r = this.localizedString(t.final_cta_button_label), n = (t.final_cta_button_url || "").trim(), l = this._pickValue(
+    const t = this.config || {}, e = t.final_cta_enabled !== !1, a = this.localizedString(t.final_cta_text), r = this.localizedString(t.final_cta_button_label), o = (t.final_cta_button_url || "").trim(), l = this._pickValue(
       t.final_cta_button_style,
       "outline"
     ), c = (t.final_cta_image || "").trim(), s = this._pickValue(
@@ -716,10 +731,10 @@ const h = class h extends L {
       `--fcta-overlay-alpha: ${m / 100}`,
       `--fcta-overlay-soft-alpha: ${Math.max(0, m - 15) / 100}`,
       `--fcta-overlay-strong-alpha: ${Math.min(100, m + 20) / 100}`
-    ].filter(Boolean).join("; "), u = (t.logo || "").trim(), $ = this._pickValue(t.logo_tone, "original"), b = this.localizedString(t.brand_name) || "AUREN", x = this.localizedString(t.description), v = this.localizedString(t.copyright), y = this._socials(), C = this._pickValue(
+    ].filter(Boolean).join("; "), h = (t.logo || "").trim(), $ = this._pickValue(t.logo_tone, "original"), b = this.localizedString(t.brand_name) || "AUREN", x = this.localizedString(t.description), v = this.localizedString(t.copyright), y = this._socials(), C = this._pickValue(
       t.social_style,
       "filled"
-    ), z = this._pickValue(t.corner_radius, "rounded"), S = this._pickValue(t.spacing, "comfortable"), j = [
+    ), S = this._pickValue(t.corner_radius, "rounded"), z = this._pickValue(t.spacing, "comfortable"), B = [
       t.background_color ? `--f-bg: ${t.background_color}` : "",
       t.text_color ? `--f-text: ${t.text_color}` : ""
     ].filter(Boolean).join("; ");
@@ -741,62 +756,66 @@ const h = class h extends L {
                         alt=""
                         aria-hidden="true"
                       />
-                    ` : d}
+                    ` : f}
                 <div class="final-cta-content">
                   <div class="final-cta-panel">
-                    ${a ? i`<p class="final-cta-message">${a}</p>` : d}
-                    ${r && n ? i`
-                          <a class="final-cta-button" href=${n}>
+                    ${a ? i`<p class="final-cta-message">${a}</p>` : f}
+                    ${r && o ? i`
+                          <a
+                            class="final-cta-button"
+                            href=${o}
+                            @click=${(d) => L(d, o)}
+                          >
                             ${r}
                           </a>
-                        ` : d}
+                        ` : f}
                   </div>
                 </div>
               </section>
-            ` : d}
+            ` : f}
       <footer
         class="footer"
-        style=${j}
-        data-radius=${z}
-        data-spacing=${S}
+        style=${B}
+        data-radius=${S}
+        data-spacing=${z}
         data-logo-tone=${$}
         aria-label="تذييل الصفحة"
       >
         <div class="inner">
           <div class="brand">
-            ${u ? i`<img class="logo" src=${u} alt=${b} />` : i`<p class="brand-name">${b}</p>`}
+            ${h ? i`<img class="logo" src=${h} alt=${b} />` : i`<p class="brand-name">${b}</p>`}
           </div>
 
-          ${x ? i`<p class="description">${x}</p>` : d}
+          ${x ? i`<p class="description">${x}</p>` : f}
           ${y.length ? i`
                   <div class="socials" data-style=${C}>
                     ${y.map(
-      (f) => i`
+      (d) => i`
                       <a
                         class="social-link"
-                        href=${f.href}
-                        target=${_(f.href === "#" ? void 0 : "_blank")}
-                        rel=${_(
-        f.href === "#" ? void 0 : "noopener noreferrer"
+                        href=${d.href}
+                        target=${w(d.href === "#" ? void 0 : "_blank")}
+                        rel=${w(
+        d.href === "#" ? void 0 : "noopener noreferrer"
       )}
-                        aria-label=${f.networkName}
+                        aria-label=${d.networkName}
                       >
-                        ${f.icon}
+                        ${d.icon}
                       </a>
                     `
     )}
                   </div>
-                ` : d}
-          ${v ? i`<p class="copyright">${v}</p>` : d}
+                ` : f}
+          ${v ? i`<p class="copyright">${v}</p>` : f}
         </div>
       </footer>
     `;
   }
 };
-h.styles = I;
-let g = h;
+u.styles = D;
+let g = u;
 M([
-  A({ type: Object })
+  V({ type: Object })
 ], g.prototype, "config");
 typeof g < "u" && g.registerSallaComponent("salla-footer");
 export {
